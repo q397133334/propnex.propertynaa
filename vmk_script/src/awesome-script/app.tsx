@@ -80,8 +80,8 @@ function Counter() {
 
         // 等待搜索结果表格出现
         let count = 0;
-        while (document.querySelector("#searchResultDiv > div > table") == null && count < 20) {
-          console.log("#searchResultDiv > div > table");
+        while (document.querySelector("#searchResultTable") == null && count < 20) {
+          console.log("#searchResultTable");
           await sleep(1000);
           count++;
         }
@@ -93,7 +93,7 @@ function Counter() {
         }
 
         // 提取表格数据
-        let table = document.querySelector("#searchResultDiv > div > table") as HTMLTableElement;
+        let table = document.querySelector("#searchResultTable") as HTMLTableElement;
         let names = [];
         for (let i = 1; i < table.rows.length; i++) {
           let cell = table.rows[i].cells[0];
